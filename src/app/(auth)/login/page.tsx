@@ -16,6 +16,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { MessageSquare, UsersRound } from "lucide-react";
+import { SIGNUP_ENABLED } from "@/lib/brand";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless it sits under a Suspense boundary. We split the form into
@@ -162,6 +163,7 @@ function LoginPageInner() {
             </Button>
           </form>
 
+          {SIGNUP_ENABLED && (
           <p className="mt-6 text-center text-sm text-muted-foreground">
             {t('noAccount')}{" "}
             <Link
@@ -175,6 +177,7 @@ function LoginPageInner() {
               {t('createAccount')}
             </Link>
           </p>
+          )}
         </CardContent>
       </Card>
     </div>

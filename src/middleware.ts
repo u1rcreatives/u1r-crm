@@ -42,6 +42,20 @@ export async function middleware(request: NextRequest) {
     return response
   }
 
+  // U1R: installs are invite-only unless NEXT_PUBLIC_SIGNUP_ENABLED=true.
+  // Team members are created by an admin (Supabase → Authentication →
+  // Add user), then join the clinic's account via its invite link.
+  // Pair this with "Allow new users to sign up" OFF in Supabase Auth,
+  // which blocks direct API sign-ups that bypass this page.
+  if (
+    request.nextUrl.pathname === '/signup' &&
+    process.env.NEXT_PUBLIC_SIGNUP_ENABLED?.trim().toLowerCase() !== 'true'
+  ) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    return withRefreshedCookies(NextResponse.redirect(url))
+  }
+
   // Auth pages - redirect to dashboard if already logged in.
   // Exception: when an invite token is in the query string we
   // send the already-signed-in user to /join/<token> instead so

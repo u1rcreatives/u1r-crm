@@ -23,7 +23,12 @@ export const THEME_IDS = [
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
-export const DEFAULT_THEME: ThemeId = "violet";
+const ENV_THEME = process.env.NEXT_PUBLIC_DEFAULT_THEME?.trim();
+
+export const DEFAULT_THEME: ThemeId =
+  ENV_THEME && (THEME_IDS as ReadonlyArray<string>).includes(ENV_THEME)
+    ? (ENV_THEME as ThemeId)
+    : "cobalt";
 
 export const STORAGE_KEY = "wacrm.theme";
 
